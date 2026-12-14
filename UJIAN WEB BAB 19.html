@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>UJIAN BAHASA JEPANG BAB 19</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    body { background: #f0f4f8; margin: 0; padding: 12px; display: flex; justify-content: center; -webkit-tap-highlight-color: transparent; }
+    .exam-container { max-width: 1000px; width: 100%; background: white; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); padding: 18px 16px; position: relative; }
+    h1 { font-size: 20px; text-align: center; margin: 0 0 6px 0; color: #1e3c72; }
+    .subhead { text-align: center; font-size: 14px; color: #2c3e50; margin-bottom: 14px; border-bottom: 2px solid #b0c4de; padding-bottom: 10px; }
+    .info-grid { display: flex; flex-wrap: wrap; gap: 10px 16px; background: #e9eff7; padding: 12px 14px; border-radius: 14px; margin-bottom: 18px; font-weight: 500; color: #1e2b3a; justify-content: space-between; align-items: center; }
+    .info-item { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+    .info-item span:first-child { font-weight: 600; color: #2c3e50; }
+    .timer-box { background: #1e3c72; color: white; padding: 8px 14px; border-radius: 40px; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }
+    .violation-box { background: #ffe6e6; border: 2px solid #c62828; color: #b71c1c; padding: 10px 14px; border-radius: 12px; font-weight: 700; text-align: center; margin-bottom: 14px; font-size: 15px; }
+    .section { margin-bottom: 24px; border-left: 5px solid #1e3c72; padding-left: 12px; }
+    .section h2 { font-size: 17px; margin: 0 0 10px 0; color: #1e3c72; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .section h2 .score-badge { font-size: 12px; background: #d4e0f0; color: #1e3c72; padding: 3px 10px; border-radius: 40px; font-weight: 600; }
+    .question-block { background: #f9fcff; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; border: 1px solid #d0dfee; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 14px; }
+    .question-number { font-weight: 700; color: #1e3c72; min-width: 24px; }
+    .question-text { flex: 1; line-height: 1.6; font-size: 14px; }
+    input[type="text"] { padding: 7px 10px; border: 1.5px solid #b0c4de; border-radius: 8px; font-size: 14px; background: white; transition: 0.2s; width: auto; min-width: 100px; max-width: 100%; font-family: inherit; -webkit-appearance: none; }
+    input[type="text"]:focus { outline: none; border-color: #1e3c72; box-shadow: 0 0 0 3px rgba(30,60,114,0.2); }
+    .inline-input { width: 70px !important; min-width: 60px; }
+    .verb-table { display: grid; grid-template-columns: 40px 1fr 1fr 1fr 1fr; gap: 6px 8px; background: #e9eff7; padding: 12px; border-radius: 10px; margin-bottom: 12px; font-weight: 600; color: #1e3c72; font-size: 12px; text-align: center; }
+    .verb-row { display: grid; grid-template-columns: 40px 1fr 1fr 1fr 1fr; gap: 6px 8px; align-items: center; margin-bottom: 4px; }
+    .verb-header { font-weight: 700; color: #1e3c72; background: #d4e0f0; padding: 6px 4px; border-radius: 6px; text-align: center; font-size: 11px; }
+    .verb-cell { text-align: center; }
+    .verb-cell input { width: 100%; text-align: center; padding: 6px 2px; font-size: 13px; min-width: 40px; }
+    .example-row { background: #e0ebf9; padding: 8px 12px; border-radius: 8px; font-style: italic; color: #1e3c72; margin-bottom: 10px; border-left: 3px solid #1e3c72; font-size: 13px; }
+    .free-answer { width: 100%; padding: 8px 12px; border: 1.5px solid #b0c4de; border-radius: 10px; font-size: 14px; font-family: inherit; background: white; resize: vertical; min-height: 44px; -webkit-appearance: none; }
+    .btn-submit { background: #1e3c72; color: white; border: none; padding: 14px 32px; font-size: 17px; font-weight: 700; border-radius: 60px; cursor: pointer; display: block; margin: 16px auto 0; transition: 0.2s; box-shadow: 0 8px 20px rgba(30,60,114,0.3); width: 100%; max-width: 360px; }
+    .btn-submit:hover { background: #0f2b4f; }
+    .btn-submit:disabled { background: #8da6c4; cursor: not-allowed; box-shadow: none; }
+    .result-panel { background: #e9f2fa; border-radius: 16px; padding: 16px 18px; margin-top: 20px; border: 2px solid #1e3c72; display: none; }
+    .result-panel h3 { text-align: center; margin: 0 0 12px 0; color: #1e3c72; font-size: 18px; }
+    .score-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #b0c4de; font-size: 15px; }
+    .score-item:last-child { border-bottom: none; }
+    .score-value { font-weight: 700; color: #1e3c72; }
+    .total-score { font-size: 20px; font-weight: 800; text-align: center; margin-top: 12px; color: #0f2b4f; background: #d4e0f0; padding: 10px; border-radius: 40px; }
+    .warning { color: #b22222; font-weight: 600; text-align: center; margin-top: 8px; font-size: 13px; }
+    .kotoba-table { width: 100%; border-collapse: collapse; background: #f9fcff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-bottom: 10px; font-size: 13px; }
+    .kotoba-table th { background: #1e3c72; color: white; padding: 8px 4px; font-weight: 600; font-size: 12px; }
+    .kotoba-table td { padding: 6px 4px; border-bottom: 1px solid #d0dfee; text-align: center; }
+    .kotoba-table tr:last-child td { border-bottom: none; }
+    .kotoba-table input { width: 100%; text-align: center; padding: 6px 4px; font-size: 13px; }
+    .terjemahan-item { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .terjemahan-item .indo { font-weight: 600; color: #1e3c72; font-size: 13px; }
+    .footer-note { text-align: center; font-size: 12px; color: #7a8b9e; margin-top: 14px; }
+
+    #kodeOverlay { position: fixed; inset: 0; background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; z-index: 10001; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center; }
+    #kodeOverlay h2 { font-size: 22px; margin: 0 0 8px; }
+    #kodeOverlay p { font-size: 14px; max-width: 480px; line-height: 1.6; margin: 6px 0; opacity: 0.95; }
+    #kodeOverlay .kode-input { padding: 16px 20px; font-size: 22px; border: 2px solid #ffc107; border-radius: 12px; text-align: center; width: 100%; max-width: 320px; margin: 16px 0 8px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; background: white; color: #1e3c72; }
+    #kodeOverlay .kode-input:focus { outline: none; box-shadow: 0 0 0 4px rgba(255,193,7,0.4); }
+    #btnKode { background: #ffc107; color: #1e3c72; border: none; padding: 14px 40px; font-size: 17px; font-weight: 800; border-radius: 60px; cursor: pointer; margin-top: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); letter-spacing: 1px; }
+    #btnKode:hover { background: #ffca28; }
+    #btnKode:disabled { background: #8da6c4; cursor: not-allowed; }
+    #kodeMsg { font-size: 14px; font-weight: 700; margin-top: 12px; min-height: 22px; color: #ff8a80; }
+    #kodeMsg.success { color: #b9f6ca; }
+    .kode-info-box { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); padding: 10px 16px; border-radius: 12px; margin: 12px 0; font-size: 12px; max-width: 480px; width: 100%; text-align: left; }
+    .kode-info-box strong { color: #ffe082; }
+
+    #startOverlay { position: fixed; inset: 0; background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; z-index: 9999; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center; overflow-y: auto; }
+    #startOverlay h2 { font-size: 20px; margin: 0 0 12px; }
+    #startOverlay p { font-size: 13px; max-width: 500px; line-height: 1.6; margin: 6px 0; opacity: 0.95; }
+    #startOverlay .instruction-box { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); padding: 12px 16px; border-radius: 12px; margin: 10px 0; text-align: left; font-size: 12px; max-width: 500px; width: 100%; }
+    #startOverlay .instruction-box strong { color: #ffe082; }
+    #startOverlay ul { margin: 6px 0 0 16px; padding: 0; }
+    #startOverlay li { margin-bottom: 4px; }
+    #startOverlay .form-input { padding: 12px 16px; font-size: 16px; border: 2px solid #ffc107; border-radius: 10px; width: 100%; max-width: 340px; margin: 6px 0; text-align: center; background: white; color: #1e3c72; font-weight: 600; }
+    #startOverlay .form-input:focus { outline: none; box-shadow: 0 0 0 4px rgba(255,193,7,0.4); }
+    #btnStart { background: #ffc107; color: #1e3c72; border: none; padding: 16px 40px; font-size: 18px; font-weight: 800; border-radius: 60px; cursor: pointer; margin-top: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); letter-spacing: 1px; }
+    #btnStart:hover { background: #ffca28; }
+    #btnStart:disabled { background: #8da6c4; cursor: not-allowed; }
+    .form-label { font-size: 13px; font-weight: 600; color: #ffe082; margin-top: 8px; }
+
+    #warningOverlay { position: fixed; inset: 0; background: rgba(183, 28, 28, 0.95); color: white; z-index: 10000; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center; }
+    #warningOverlay .big-warn { font-size: 60px; margin-bottom: 10px; }
+    #warningOverlay h2 { font-size: 20px; margin: 0 0 12px; }
+    #warningOverlay p { font-size: 14px; max-width: 500px; line-height: 1.6; margin: 6px 0; }
+    #warningOverlay .countdown-text { font-size: 40px; font-weight: 800; margin: 12px 0; color: #ffe082; }
+  </style>
+</head>
+<body>
+
+<div id="kodeOverlay">
+  <h2>🔐 MASUKKAN KODE UJIAN</h2>
+  <p>Masukkan kode yang diberikan guru untuk membuka ujian.</p>
+  <div class="kode-info-box">
+    <strong>📌 Kode ujian:</strong> <code>BAB19</code><br>
+    <strong>⚠️</strong> Setelah kode benar, Anda akan diminta mengisi nama.
+  </div>
+  <input type="text" id="kodeInput" class="kode-input" placeholder="KODE" autocomplete="off" autocapitalize="characters" maxlength="12">
+  <button id="btnKode" disabled>🔓 BUKA UJIAN</button>
+  <div id="kodeMsg"></div>
+</div>
+
+<div id="startOverlay">
+  <h2>🎌 UJIAN BAHASA JEPANG — BAB 19</h2>
+  <p><strong>Waktu: 50 Menit</strong></p>
+
+  <div class="instruction-box">
+    <strong>📝 ISI DATA DIRI:</strong>
+    <div style="text-align:center; margin-top:8px;">
+      <div class="form-label">Nama Lengkap</div>
+      <input type="text" id="namaPeserta" class="form-input" placeholder="Nama lengkap">
+      <div class="form-label">Angkatan</div>
+      <input type="text" id="angkatanPeserta" class="form-input" placeholder="Angkatan">
+      <div class="form-label">Tanggal</div>
+      <input type="text" id="tanggalPeserta" class="form-input" placeholder="Tanggal">
+    </div>
+  </div>
+
+  <div class="instruction-box">
+    <strong>⚠️ PENTING — BACA SEBELUM MULAI:</strong>
+    <ul>
+      <li>Ujian berjalan dalam mode <strong>fullscreen</strong>.</li>
+      <li><strong>JANGAN keluar dari halaman ini.</strong></li>
+      <li>Pelanggaran ke-1 → ⚠️ Peringatan.</li>
+      <li>Pelanggaran ke-2 → ❌ <strong>Ujian otomatis berakhir dengan nilai 0.</strong></li>
+      <li>Tombol Back dinonaktifkan. Jangan tutup / refresh halaman.</li>
+    </ul>
+  </div>
+  <div class="instruction-box">
+    <strong>📱 TIPS HP — AGAR TIDAK BISA KELUAR:</strong>
+    <ul>
+      <li><strong>Android:</strong> Aktifkan <strong>Screen Pinning</strong> (Settings → Security → Screen Pinning) lalu pin Chrome.</li>
+      <li><strong>iPhone/iPad:</strong> Aktifkan <strong>Guided Access</strong> (Settings → Accessibility → Guided Access), lalu triple-click tombol samping saat ujian.</li>
+    </ul>
+  </div>
+  <button id="btnStart" disabled>▶ MULAI UJIAN</button>
+</div>
+
+<div id="warningOverlay">
+  <div class="big-warn">⚠️</div>
+  <h2 id="warningTitle">JANGAN KELUAR DARI HALAMAN UJIAN!</h2>
+  <p id="warningMessage">Anda terdeteksi meninggalkan halaman ujian.</p>
+  <div class="countdown-text" id="warningCountdown">5</div>
+  <p>Kembali ke halaman ujian sebelum hitungan selesai, atau ujian akan otomatis berakhir.</p>
+</div>
+
+<div class="exam-container" id="examContainer" style="display:none;">
+  <h1>BAB 19 — UJIAN BAHASA JEPANG</h1>
+  <div class="subhead">Sesi 1 | Waktu: 50 Menit</div>
+
+  <div class="info-grid">
+    <div class="info-item"><span>Nama</span> <span id="displayNama" style="font-weight:700;">-</span></div>
+    <div class="info-item"><span>Angkatan</span> <span id="displayAngkatan" style="font-weight:700;">-</span></div>
+    <div class="info-item"><span>Tanggal</span> <span id="displayTanggal" style="font-weight:700;">-</span></div>
+    <div class="timer-box" id="timerDisplay">⏳ 50:00</div>
+  </div>
+
+  <div class="violation-box" id="violationBox" style="display:none;">
+    ⚠️ Pelanggaran: <span id="violationCount">0</span> / 2 — Jangan keluar dari halaman!
+  </div>
+
+  <!-- BUNPOU -->
+  <div class="section" id="sectionBunpou">
+    <h2>BUNPOU <span class="score-badge" id="badgeBunpou">0 / 100</span></h2>
+
+    <h3 style="font-size:15px; color:#1e3c72; margin:12px 0 6px;">PERUBAHAN KATA KERJA</h3>
+    <div class="example-row">れい: たべます → たべる / たべない / たべた</div>
+    <div class="verb-table">
+      <div class="verb-header">No</div><div class="verb-header">ます形</div><div class="verb-header">辞書形</div><div class="verb-header">ない形</div><div class="verb-header">た形</div>
+    </div>
+    <div class="verb-row">
+      <div class="verb-cell">1</div>
+      <div class="verb-cell"><input type="text" id="v1_masu" value="おります" disabled></div>
+      <div class="verb-cell"><input type="text" id="v1_dict" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v1_nai" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v1_ta" placeholder="?"></div>
+    </div>
+    <div class="verb-row">
+      <div class="verb-cell">2</div>
+      <div class="verb-cell"><input type="text" id="v2_masu" value="きます" disabled></div>
+      <div class="verb-cell"><input type="text" id="v2_dict" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v2_nai" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v2_ta" placeholder="?"></div>
+    </div>
+    <div class="verb-row">
+      <div class="verb-cell">3</div>
+      <div class="verb-cell"><input type="text" id="v3_masu" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v3_dict" value="おきる" disabled></div>
+      <div class="verb-cell"><input type="text" id="v3_nai" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v3_ta" placeholder="?"></div>
+    </div>
+    <div class="verb-row">
+      <div class="verb-cell">4</div>
+      <div class="verb-cell"><input type="text" id="v4_masu" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v4_dict" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v4_nai" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v4_ta" value="かいた" disabled></div>
+    </div>
+    <div class="verb-row">
+      <div class="verb-cell">5</div>
+      <div class="verb-cell"><input type="text" id="v5_masu" value="おもいだします" disabled></div>
+      <div class="verb-cell"><input type="text" id="v5_dict" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v5_nai" placeholder="?"></div>
+      <div class="verb-cell"><input type="text" id="v5_ta" placeholder="?"></div>
+    </div>
+
+    <h3 style="font-size:15px; color:#1e3c72; margin:18px 0 6px;">MENGISI PARTIKEL</h3>
+    <div class="question-block"><div class="question-number">6.</div><div class="question-text">ミラーさん（<input type="text" id="p6a" class="inline-input" placeholder="?">）日本語（<input type="text" id="p6b" class="inline-input" placeholder="?">）じょうず（<input type="text" id="p6c" class="inline-input" placeholder="?">）なりました。</div></div>
+    <div class="question-block"><div class="question-number">7.</div><div class="question-text">たばこ（<input type="text" id="p7a" class="inline-input" placeholder="?">）体（<input type="text" id="p7b" class="inline-input" placeholder="?">）よくないです。</div></div>
+    <div class="question-block"><div class="question-number">8.</div><div class="question-text">あなた（<input type="text" id="p8a" class="inline-input" placeholder="?">）何歳ですか。今年１８歳（<input type="text" id="p8b" class="inline-input" placeholder="?">）なります。</div></div>
+    <div class="question-block"><div class="question-number">9.</div><div class="question-text">ホテル（<input type="text" id="p9a" class="inline-input" placeholder="?">）高いです（<input type="text" id="p9b" class="inline-input" placeholder="?">）、友達（<input type="text" id="p9c" class="inline-input" placeholder="?">）家（<input type="text" id="p9d" class="inline-input" placeholder="?">）とまります。</div></div>
+    <div class="question-block"><div class="question-number">10.</div><div class="question-text">おおさか（<input type="text" id="p10a" class="inline-input" placeholder="?">）行った（<input type="text" id="p10b" class="inline-input" placeholder="?">）こと（<input type="text" id="p10c" class="inline-input" placeholder="?">）あります。</div></div>
+
+    <div class="example-row" style="margin-top:14px;">れい: 毎日 れんしゅうしました。日本語が じょうずです。 → 毎日 れんしゅうしましたから、日本語が じょうずになりました。</div>
+    <div class="question-block"><div class="question-number">11.</div><div class="question-text">あまいたべものを たくさん食べました。はが わるいです。<br>→ <input type="text" id="t11" style="width:100%; margin-top:4px;"></div></div>
+    <div class="question-block"><div class="question-number">12.</div><div class="question-text">スポーツをしませんでした。体が よわいです。<br>→ <input type="text" id="t12" style="width:100%; margin-top:4px;"></div></div>
+    <div class="question-block"><div class="question-number">13.</div><div class="question-text">会社をやめました。ひまです。<br>→ <input type="text" id="t13" style="width:100%; margin-top:4px;"></div></div>
+    <div class="question-block"><div class="question-number">14.</div><div class="question-text">毎朝 へやをそうじしました。きれいです。<br>→ <input type="text" id="t14" style="width:100%; margin-top:4px;"></div></div>
+    <div class="question-block"><div class="question-number">15.</div><div class="question-text">毎日 9時まで ざんぎょうしました。びょうきです。<br>→ <input type="text" id="t15" style="width:100%; margin-top:4px;"></div></div>
+
+    <h3 style="font-size:15px; color:#1e3c72; margin:18px 0 6px;">SOAL TAMBAHAN (36–50)</h3>
+    <div class="question-block"><div class="question-number">36.</div><div class="question-text">毎朝、シャワーを（<input type="text" id="b36" class="inline-input" placeholder="?">）から、学校へ行きます。</div></div>
+    <div class="question-block"><div class="question-number">37.</div><div class="question-text">この部屋は（<input type="text" id="b37" class="inline-input" placeholder="?">）て、静かです。</div></div>
+    <div class="question-block"><div class="question-number">38.</div><div class="question-text">来年、私の兄は医者（<input type="text" id="b38" class="inline-input" placeholder="?">）なります。</div></div>
+    <div class="question-block"><div class="question-number">39.</div><div class="question-text">私は一度も富士山に（<input type="text" id="b39" class="inline-input" placeholder="?">）ことがありません。</div></div>
+    <div class="question-block"><div class="question-number">40.</div><div class="question-text">田中さんは歌が（<input type="text" id="b40" class="inline-input" placeholder="?">）です。</div></div>
+    <div class="question-block"><div class="question-number">41.</div><div class="question-text">昨日、友達と映画を（<input type="text" id="b41a" class="inline-input" placeholder="?">）たり、食事を（<input type="text" id="b41b" class="inline-input" placeholder="?">）たりしました。</div></div>
+    <div class="question-block"><div class="question-number">42.</div><div class="question-text">この料理は（<input type="text" id="b42" class="inline-input" placeholder="?">）くて、おいしいです。</div></div>
+    <div class="question-block"><div class="question-number">43.</div><div class="question-text">毎日、日本語を（<input type="text" id="b43" class="inline-input" placeholder="?">）から、寝ます。</div></div>
+    <div class="question-block"><div class="question-number">44.</div><div class="question-text">駅まで（<input type="text" id="b44" class="inline-input" placeholder="?">）て、それから電車に乗ります。</div></div>
+    <div class="question-block"><div class="question-number">45.</div><div class="question-text">私は馬に（<input type="text" id="b45" class="inline-input" placeholder="?">）たことがあります。</div></div>
+    <div class="question-block"><div class="question-number">46.</div><div class="question-text">この本は（<input type="text" id="b46" class="inline-input" placeholder="?">）で、面白いです。</div></div>
+    <div class="question-block"><div class="question-number">47.</div><div class="question-text">今年、妹は１５歳（<input type="text" id="b47" class="inline-input" placeholder="?">）なりました。</div></div>
+    <div class="question-block"><div class="question-number">48.</div><div class="question-text">朝ごはんを（<input type="text" id="b48" class="inline-input" placeholder="?">）から、会社へ行きます。</div></div>
+    <div class="question-block"><div class="question-number">49.</div><div class="question-text">部屋が（<input type="text" id="b49" class="inline-input" placeholder="?">）くて、寒いです。</div></div>
+    <div class="question-block"><div class="question-number">50.</div><div class="question-text">私は一度も日本料理を（<input type="text" id="b50" class="inline-input" placeholder="?">）たことがありません。</div></div>
+  </div>
+
+  <!-- KOTOBA -->
+  <div class="section" id="sectionKotoba">
+    <h2>KOTOBA <span class="score-badge" id="badgeKotoba">0 / 100</span></h2>
+    <p style="font-size:13px; color:#2c3e50; margin-bottom:6px;">Tuliskan bahasa Jepang dari arti berikut (boleh pakai です/kanji/hiragana):</p>
+    <table class="kotoba-table">
+      <thead><tr><th>No</th><th>インドネシア語</th><th>日本語</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>MENJADI KUAT</td><td><input type="text" id="k1"></td></tr>
+        <tr><td>2</td><td>MENCUCI (PAKAIAN)</td><td><input type="text" id="k2"></td></tr>
+        <tr><td>3</td><td>MEMBERSIHKAN KAMAR</td><td><input type="text" id="k3"></td></tr>
+        <tr><td>4</td><td>MENGINAP DI HOTEL</td><td><input type="text" id="k4"></td></tr>
+        <tr><td>5</td><td>MENDAKI GUNUNG FUJI</td><td><input type="text" id="k5"></td></tr>
+        <tr><td>6</td><td>BERLATIH</td><td><input type="text" id="k6"></td></tr>
+        <tr><td>7</td><td>SEBETULNYA</td><td><input type="text" id="k7"></td></tr>
+        <tr><td>8</td><td>KONDISI BADANNYA BURUK</td><td><input type="text" id="k8"></td></tr>
+        <tr><td>9</td><td>KUAT</td><td><input type="text" id="k9"></td></tr>
+        <tr><td>10</td><td>LEMAH</td><td><input type="text" id="k10"></td></tr>
+        <tr><td>11</td><td>KONDISI BADANNYA BAIK</td><td><input type="text" id="k11"></td></tr>
+        <tr><td>12</td><td>GOLF</td><td><input type="text" id="k12"></td></tr>
+        <tr><td>13</td><td>BERKAT DOA, BERKAT ANDA</td><td><input type="text" id="k13"></td></tr>
+        <tr><td>14</td><td>BAIK UNTUK TUBUH</td><td><input type="text" id="k14"></td></tr>
+        <tr><td>15</td><td>BERLEBIHAN, TIDAK MUNGKIN</td><td><input type="text" id="k15"></td></tr>
+        <tr><td>16</td><td>BEBERAPA KALI PUN</td><td><input type="text" id="k16"></td></tr>
+        <tr><td>17</td><td>DIET</td><td><input type="text" id="k17"></td></tr>
+        <tr><td>18</td><td>KUE</td><td><input type="text" id="k18"></td></tr>
+        <tr><td>19</td><td>SATU KALI PUN</td><td><input type="text" id="k19"></td></tr>
+        <tr><td>20</td><td>BERANGSUR-ANGSUR</td><td><input type="text" id="k20"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TERJEMAHAN -->
+  <div class="section" id="sectionTerjemahan">
+    <h2>TERJEMAHAN <span class="score-badge" id="badgeTerjemahan">0 / 100</span></h2>
+    <p style="font-size:13px; color:#2c3e50; margin-bottom:6px;">Terjemahkan ke dalam bahasa Jepang (nilai bertingkat: 0/3/5/8/10):</p>
+    <div class="terjemahan-item"><div class="indo">1. Saya pernah membuat kue yang enak.</div><input type="text" class="free-answer" id="tr1"></div>
+    <div class="terjemahan-item"><div class="indo">2. Saya pernah pergi ke Eropa sendirian.</div><input type="text" class="free-answer" id="tr2"></div>
+    <div class="terjemahan-item"><div class="indo">3. Saya tidak pernah naik kuda.</div><input type="text" class="free-answer" id="tr3"></div>
+    <div class="terjemahan-item"><div class="indo">4. Apakah Anda pernah belajar cara menulis kanji? .... Tidak, tidak pernah.</div><input type="text" class="free-answer" id="tr4"></div>
+    <div class="terjemahan-item"><div class="indo">5. Apakah Anda pernah makan masakan Italia?</div><input type="text" class="free-answer" id="tr5"></div>
+    <div class="terjemahan-item"><div class="indo">6. Hari Sabtu minggu lalu, menonton film, bermain baseball, dll.</div><input type="text" class="free-answer" id="tr6"></div>
+    <div class="terjemahan-item"><div class="indo">7. Pada libur musim panas tahun lalu melihat perayaan, berenang di laut, dll.</div><input type="text" class="free-answer" id="tr7"></div>
+    <div class="terjemahan-item"><div class="indo">8. Karena kenyang, menjadi mengantuk.</div><input type="text" class="free-answer" id="tr8"></div>
+    <div class="terjemahan-item"><div class="indo">9. Karena ingin menjadi pandai, harus banyak berlatih.</div><input type="text" class="free-answer" id="tr9"></div>
+    <div class="terjemahan-item"><div class="indo">10. Tahun depan adik perempuan saya menjadi umur 10 tahun.</div><input type="text" class="free-answer" id="tr10"></div>
+  </div>
+
+  <button class="btn-submit" id="submitBtn">✅ SELESAI & LIHAT NILAI</button>
+
+  <div class="result-panel" id="resultPanel">
+    <h3>📊 HASIL UJIAN</h3>
+    <div class="score-item"><span>Nama</span><span class="score-value" id="resNama">-</span></div>
+    <div class="score-item"><span>BUNPOU</span><span class="score-value" id="resBunpou">0 / 100</span></div>
+    <div class="score-item"><span>KOTOBA</span><span class="score-value" id="resKotoba">0 / 100</span></div>
+    <div class="score-item"><span>TERJEMAHAN</span><span class="score-value" id="resTerjemahan">0 / 100</span></div>
+    <div class="total-score" id="resTotal">TOTAL: 0 / 300</div>
+    <div class="warning" id="warningMsg"></div>
+  </div>
+  <div class="footer-note">© 2025 — Ujian Bahasa Jepang Bab 19</div>
+</div>
+
+<script>
+(function() {
+  const KODE_UJIAN = "BAB19";
+
+  let examStarted = false, examFinished = false;
+  let violationCount = 0; const MAX_VIOLATION = 2;
+  let timeLeft = 50 * 60;
+  let timerInterval = null, warningInterval = null;
+  let warningCountdown = 5, currentlyInWarning = false;
+
+  const bunpouAnswers = {
+    v1_dict: "おりる", v1_nai: "おりない", v1_ta: "おりた",
+    v2_dict: "くる", v2_nai: "こない", v2_ta: "きた",
+    v3_masu: "おきます", v3_nai: "おきない", v3_ta: "おきた",
+    v4_masu: "かきます", v4_dict: "かく", v4_nai: "かかない",
+    v5_dict: "おもいだす", v5_nai: "おもいださない", v5_ta: "おもいだした",
+    p6a: "は", p6b: "が", p6c: "に",
+    p7a: "は", p7b: "に",
+    p8a: "は", p8b: "に",
+    p9a: "は", p9b: "が", p9c: "の", p9d: "に",
+    p10a: "へ", p10b: "こと", p10c: "が",
+    t11: "あまいたべものをたくさんたべましたから、はがわるいです。",
+    t12: "スポーツをしませんでしたから、からだがよわいです。",
+    t13: "かいしゃをやめましたから、ひまです。",
+    t14: "まいあさへやをそうじしましたから、きれいです。",
+    t15: "まいにち9じまでざんぎょうしましたから、びょうきです。",
+    b36: "あびて", b37: "ひろく", b38: "に", b39: "のぼった", b40: "じょうず",
+    b41a: "見", b41b: "し",
+    b42: "あま", b43: "べんきょうして", b44: "あるい", b45: "のっ",
+    b46: "ゆうめい", b47: "に", b48: "たべて", b49: "さむ", b50: "つくっ"
+  };
+
+  const kotobaAnswers = {
+    k1: ["つよくなる", "強くなる", "つよくなるです"],
+    k2: ["せんたくする", "洗濯する", "せんたくします"],
+    k3: ["そうじする", "掃除する", "そうじします"],
+    k4: ["ホテルにとまる", "ホテルに泊まる", "ホテルにとまります"],
+    k5: ["ふじさんにのぼる", "富士山に登る", "ふじさんにのぼります"],
+    k6: ["れんしゅうする", "練習する", "れんしゅうします"],
+    k7: ["ほんとうは", "本当は", "ほんとうはです"],
+    k8: ["からだのちょうしがわるい", "体の調子が悪い", "からだのちょうしがわるいです"],
+    k9: ["つよい", "強い", "つよいです"],
+    k10: ["よわい", "弱い", "よわいです"],
+    k11: ["からだのちょうしがいい", "体の調子がいい", "からだのちょうしがいいです"],
+    k12: ["ゴルフ", "ゴルフです"],
+    k13: ["おかげで", "おかげでです"],
+    k14: ["からだにいい", "体にいい", "からだにいいです"],
+    k15: ["すぎる", "過ぎる", "すぎます"],
+    k16: ["なんかいも", "何回も", "なんかいもです"],
+    k17: ["ダイエット", "ダイエットです"],
+    k18: ["ケーキ", "ケーキです"],
+    k19: ["いちども", "一度も", "いちどもです"],
+    k20: ["ローン", "ローンです"]
+  };
+
+  const terjemahanAnswers = {
+    tr1: "おいしいケーキをつくったことがあります。",
+    tr2: "ヨーロッパへひとりでいったことがあります。",
+    tr3: "うまにのったことがありません。",
+    tr4: "かんじのかきかたをべんきょうしたことがありますか。いいえ、ありません。",
+    tr5: "イタリアりょうりをたべたことがありますか。",
+    tr6: "せんしゅうのどようび、えいがをみたり、やきゅうをしたりしました。",
+    tr7: "きょねんのなつやすみ、おまつりをみたり、うみでおよいだりしました。",
+    tr8: "おなかがいっぱいですから、ねむくなりました。",
+    tr9: "じょうずになりたいですから、たくさんれんしゅうしなければなりません。",
+    tr10: "らいねんいもうとは10さいになります。"
+  };
+
+  function normalize(str) {
+    if (!str) return "";
+    return str.replace(/\s+/g, '').toLowerCase();
+  }
+
+  function matchAny(user, alternatives) {
+    const u = normalize(user);
+    if (!u) return false;
+    for (const alt of alternatives) {
+      if (u === normalize(alt)) return true;
+    }
+    return false;
+  }
+
+  function getBunpouScore() {
+    let correct = 0;
+    ['v1_dict','v1_nai','v1_ta','v2_dict','v2_nai','v2_ta','v3_masu','v3_nai','v3_ta','v4_masu','v4_dict','v4_nai','v5_dict','v5_nai','v5_ta'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && normalize(el.value) === normalize(bunpouAnswers[id] || '')) correct++;
+    });
+    ['p6a','p6b','p6c','p7a','p7b','p8a','p8b','p9a','p9b','p9c','p9d','p10a','p10b','p10c'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && normalize(el.value) === normalize(bunpouAnswers[id] || '')) correct++;
+    });
+    ['t11','t12','t13','t14','t15'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && normalize(el.value) === normalize(bunpouAnswers[id] || '')) correct++;
+    });
+    ['b36','b37','b38','b39','b40','b41a','b41b','b42','b43','b44','b45','b46','b47','b48','b49','b50'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === 'b43') {
+        const u = normalize(el.value);
+        if (u === normalize('べんきょうして') || u === normalize('勉強して')) correct++;
+      } else {
+        if (normalize(el.value) === normalize(bunpouAnswers[id] || '')) correct++;
+      }
+    });
+    return { correct, score: correct * 2 };
+  }
+
+  function getKotobaScore() {
+    let correct = 0;
+    for (let i = 1; i <= 20; i++) {
+      const el = document.getElementById('k'+i);
+      const alts = kotobaAnswers['k'+i] || [];
+      if (el && matchAny(el.value, alts)) correct++;
+    }
+    return { correct, score: correct * 5 };
+  }
+
+  function getTerjemahanScore() {
+    let totalScore = 0;
+    for (let i = 1; i <= 10; i++) {
+      const el = document.getElementById('tr'+i);
+      const kunci = terjemahanAnswers['tr'+i] || '';
+      if (!el || !kunci) continue;
+      const jawaban = normalize(el.value);
+      const target = normalize(kunci);
+      let nilai = 0;
+      if (jawaban.length === 0) nilai = 0;
+      else if (jawaban === target) nilai = 10;
+      else {
+        const setJawaban = new Set(jawaban.split(''));
+        const setTarget = new Set(target.split(''));
+        let cocok = 0;
+        setTarget.forEach(ch => { if (setJawaban.has(ch)) cocok++; });
+        const persen = cocok / setTarget.size;
+        if (persen >= 0.75) nilai = 8;
+        else if (persen >= 0.5) nilai = 5;
+        else if (persen >= 0.25) nilai = 3;
+      }
+      totalScore += nilai;
+    }
+    return { score: totalScore };
+  }
+
+  function updateBadges() {
+    if (examFinished) return;
+    document.getElementById('badgeBunpou').textContent = getBunpouScore().score + ' / 100';
+    document.getElementById('badgeKotoba').textContent = getKotobaScore().score + ' / 100';
+    document.getElementById('badgeTerjemahan').textContent = getTerjemahanScore().score + ' / 100';
+  }
+
+  function showResult(forceZero = false) {
+    if (examFinished) return;
+    examFinished = true;
+    clearInterval(timerInterval);
+    clearInterval(warningInterval);
+
+    let bunpou, kotoba, terjemahan;
+    if (forceZero) {
+      bunpou = { score: 0 }; kotoba = { score: 0 }; terjemahan = { score: 0 };
+    } else {
+      bunpou = getBunpouScore(); kotoba = getKotobaScore(); terjemahan = getTerjemahanScore();
+    }
+    const total = Math.round((bunpou.score + kotoba.score + terjemahan.score) * 10) / 10;
+
+    document.getElementById('resNama').textContent = document.getElementById('namaPeserta').value || '-';
+    document.getElementById('resBunpou').textContent = bunpou.score + ' / 100';
+    document.getElementById('resKotoba').textContent = kotoba.score + ' / 100';
+    document.getElementById('resTerjemahan').textContent = terjemahan.score + ' / 100';
+    document.getElementById('resTotal').textContent = 'TOTAL: ' + total + ' / 300';
+    document.getElementById('warningMsg').textContent = forceZero
+      ? '❌ Ujian dihentikan otomatis karena pelanggaran (keluar halaman 2x). Nilai = 0.' : '';
+    document.getElementById('resultPanel').style.display = 'block';
+
+    document.querySelectorAll('input').forEach(el => el.disabled = true);
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth' });
+    hideWarningOverlay();
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('timerDisplay').textContent = '⏰ 00:00';
+        showResult(false);
+        return;
+      }
+      timeLeft--;
+      const m = Math.floor(timeLeft/60), s = timeLeft % 60;
+      document.getElementById('timerDisplay').textContent = '⏳ ' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    }, 1000);
+  }
+
+  function showViolationWarning() {
+    if (examFinished || currentlyInWarning) return;
+    currentlyInWarning = true;
+    violationCount++;
+    document.getElementById('violationCount').textContent = violationCount;
+    document.getElementById('violationBox').style.display = 'block';
+
+    const overlay = document.getElementById('warningOverlay');
+    const title = document.getElementById('warningTitle');
+    const msg = document.getElementById('warningMessage');
+    const countdownEl = document.getElementById('warningCountdown');
+
+    if (violationCount >= MAX_VIOLATION) {
+      title.textContent = '❌ PELANGGARAN KE-2 — UJIAN BERAKHIR!';
+      msg.textContent = 'Anda telah keluar halaman ujian 2 kali. Ujian otomatis berakhir dengan nilai 0.';
+      countdownEl.textContent = '0';
+      overlay.style.display = 'flex';
+      setTimeout(() => showResult(true), 1200);
+      return;
+    }
+
+    title.textContent = '⚠️ JANGAN KELUAR DARI HALAMAN UJIAN!';
+    msg.textContent = 'Ini pelanggaran ke-1 dari 2. Jika Anda keluar lagi, ujian akan otomatis berakhir dengan nilai 0.';
+    warningCountdown = 5;
+    countdownEl.textContent = warningCountdown;
+    overlay.style.display = 'flex';
+
+    clearInterval(warningInterval);
+    warningInterval = setInterval(() => {
+      warningCountdown--;
+      countdownEl.textContent = warningCountdown;
+      if (warningCountdown <= 0) {
+        clearInterval(warningInterval);
+        hideWarningOverlay();
+        if (document.hidden) showResult(true);
+        else currentlyInWarning = false;
+      }
+    }, 1000);
+  }
+
+  function hideWarningOverlay() {
+    document.getElementById('warningOverlay').style.display = 'none';
+    clearInterval(warningInterval);
+    currentlyInWarning = false;
+  }
+
+  document.addEventListener('visibilitychange', function() {
+    if (!examStarted || examFinished) return;
+    if (document.hidden) showViolationWarning();
+    else if (currentlyInWarning && violationCount < MAX_VIOLATION) hideWarningOverlay();
+  });
+
+  const kodeInput = document.getElementById('kodeInput');
+  const btnKode = document.getElementById('btnKode');
+  const kodeMsg = document.getElementById('kodeMsg');
+
+  kodeInput.addEventListener('input', function() {
+    btnKode.disabled = kodeInput.value.trim().length === 0;
+  });
+
+  btnKode.addEventListener('click', function() {
+    const input = kodeInput.value.trim().toUpperCase();
+    if (input === KODE_UJIAN.toUpperCase()) {
+      kodeMsg.textContent = '✅ Kode benar! Silakan isi data diri.';
+      kodeMsg.className = 'success';
+      setTimeout(() => {
+        document.getElementById('kodeOverlay').style.display = 'none';
+        document.getElementById('startOverlay').style.display = 'flex';
+      }, 600);
+    } else {
+      kodeMsg.textContent = '❌ Kode salah. Coba lagi.';
+      kodeMsg.className = '';
+      kodeInput.value = '';
+      btnKode.disabled = true;
+    }
+  });
+
+  kodeInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !btnKode.disabled) btnKode.click();
+  });
+
+  const namaInput = document.getElementById('namaPeserta');
+  const angkatanInput = document.getElementById('angkatanPeserta');
+  const tanggalInput = document.getElementById('tanggalPeserta');
+  const btnStart = document.getElementById('btnStart');
+
+  function cekForm() {
+    btnStart.disabled = namaInput.value.trim() === '' || angkatanInput.value.trim() === '' || tanggalInput.value.trim() === '';
+  }
+  [namaInput, angkatanInput, tanggalInput].forEach(el => el.addEventListener('input', cekForm));
+
+  btnStart.addEventListener('click', function() {
+    if (btnStart.disabled) return;
+    examStarted = true;
+
+    document.getElementById('startOverlay').style.display = 'none';
+    document.getElementById('examContainer').style.display = 'block';
+
+    document.getElementById('displayNama').textContent = namaInput.value;
+    document.getElementById('displayAngkatan').textContent = angkatanInput.value;
+    document.getElementById('displayTanggal').textContent = tanggalInput.value;
+
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+
+    if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => {});
+
+    startTimer();
+    updateBadges();
+    document.querySelectorAll('input').forEach(el => el.addEventListener('input', updateBadges));
+
+    history.pushState(null, '', location.href);
+    window.addEventListener('popstate', function() {
+      history.pushState(null, '', location.href);
+      if (examStarted && !examFinished) showViolationWarning();
+    });
+
+    window.addEventListener('beforeunload', function(e) {
+      if (examStarted && !examFinished) { e.preventDefault(); e.returnValue = ''; return ''; }
+    });
+  });
+
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('copy', e => e.preventDefault());
+  document.addEventListener('cut', e => e.preventDefault());
+  document.addEventListener('selectstart', e => {
+    if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') e.preventDefault();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && ['u','s','p','t','n','w','r'].includes(e.key.toLowerCase())) e.preventDefault();
+    if (e.ctrlKey && e.shiftKey && ['i','j','c','t','n','w'].includes(e.key.toLowerCase())) e.preventDefault();
+    if (e.key === 'F12') e.preventDefault();
+    if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) e.preventDefault();
+  });
+
+  document.getElementById('submitBtn').addEventListener('click', function() {
+    if (examFinished) return;
+    if (!confirm('Yakin ingin menyelesaikan ujian? Nilai akan langsung ditampilkan.')) return;
+    showResult(false);
+  });
+
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  document.addEventListener('gesturechange', e => e.preventDefault());
+  document.addEventListener('gestureend', e => e.preventDefault());
+})();
+</script>
+</body>
+</html>
